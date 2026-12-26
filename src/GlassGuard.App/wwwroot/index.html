@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-preset="LuminaSand">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://icons.glassguard.local data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none';" />
+  <title>GlassGuard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Slim Left Floating Icon Dock (V2 · AuraDock) -->
+    <aside class="dock" data-drag>
+      <div class="brand-badge" title="GlassGuard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M8 12h2l1.5-3 2 6 1.5-3H17"/>
+        </svg>
+      </div>
+
+      <nav class="dock-nav">
+        <button class="dock-btn active" data-page="dashboard" title="Dashboard & Live Graph">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        </button>
+        <button class="dock-btn" data-page="firewall" title="Application Firewall & Profiles">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </button>
+        <button class="dock-btn" data-page="usage" title="Usage, Hosts & Data Plan">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        </button>
+        <button class="dock-btn" data-page="alerts" title="Security Alerts">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span id="dock-alert-dot" class="dock-dot hidden"></span>
+        </button>
+        <button class="dock-btn" data-page="things" title="LAN Network Scanner (Things)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+        </button>
+        <button class="dock-btn" data-page="settings" title="Settings & Themes">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="dock-btn" data-page="about" title="About GlassGuard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </button>
+      </nav>
+
+      <div class="dock-bottom">
+        <button id="btn-mini-graph" class="dock-btn" title="Toggle Floating Mini-Graph Widget">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 14l3-4 3 2 4-5"/></svg>
+        </button>
+        <button id="btn-dock-lockdown" class="dock-btn" title="Emergency Lockdown (Block All Traffic)">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Workspace -->
+    <div class="main-area">
+      <!-- Draggable Top Header -->
+      <header class="topbar" data-drag>
+        <div class="topbar-left" data-drag>
+          <h1 id="page-title" class="page-title" data-drag>Network &amp; Firewall Dashboard</h1>
+          <span id="engine-badge" class="pill-badge muted">Live Monitor</span>
+          <span id="cammic-pill" class="pill-badge badge-warn hidden" title="Active Webcam/Microphone access">Cam/Mic Live</span>
+        </div>
+
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search" type="text" placeholder="Search apps, hosts, IPs, alerts..." />
+          <kbd>Ctrl+K</kbd>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-incognito" class="pill-btn" title="Incognito Mode: pause recording traffic to history">
+            <span>Incognito</span>
+          </button>
+          <button id="btn-elevate" class="pill-btn warn hidden" title="Restart elevated for Kernel ETW & Windows Firewall enforcement">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Elevate</span>
+          </button>
+          <button id="btn-lock-ui" class="icon-pill hidden" title="Lock GlassGuard Interface">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button id="btn-theme-toggle" class="icon-pill" title="Toggle Light / Dark Glass">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button id="btn-alerts-pill" class="pill-btn" title="Open Security Alerts">
+            <span>Alerts</span>
+            <span id="header-alert-count" class="count-chip">0</span>
+          </button>
+
+          <div class="win-controls">
+            <button id="win-min" class="win-btn" title="Minimize">&#8211;</button>
+            <button id="win-max" class="win-btn" title="Maximize">&#9633;</button>
+            <button id="win-close" class="win-btn close" title="Close">&#10005;</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Ask-to-Connect Prompt Banner -->
+      <div id="ask-banner" class="ask-banner hidden"></div>
+
+      <!-- Incognito Warning Banner -->
+      <div id="incognito-banner" class="incognito-banner hidden"></div>
+
+      <!-- Active View Content -->
+      <main id="view-root" class="view-root"></main>
+    </div>
+  </div>
+
+  <!-- Slide-Over App Inspector Drawer -->
+  <div id="inspector-backdrop" class="drawer-backdrop hidden">
+    <aside id="inspector-drawer" class="inspector-drawer"></aside>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- UI PIN / Password Lock Screen -->
+  <div id="lock-overlay" class="lock-overlay hidden">
+    <div class="lock-card glass-card">
+      <div class="brand-badge" style="margin:0 auto 12px;">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div style="font-size:17px;font-weight:700;">GlassGuard Locked</div>
+      <div class="muted" style="font-size:12px;margin-top:4px;">Enter your PIN or password to view live controls and modify firewall rules.</div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <input id="lock-pin-input" type="password" class="glass-input" style="flex:1;" placeholder="Enter PIN / password..." autocomplete="off" />
+        <button id="btn-unlock-submit" class="btn-primary">Unlock</button>
+      </div>
+      <div id="lock-error" class="muted" style="color:var(--accent-rose);font-size:12px;min-height:18px;margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

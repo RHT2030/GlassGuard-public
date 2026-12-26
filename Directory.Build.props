@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.1.1</Version>
+    <AssemblyVersion>1.1.1.0</AssemblyVersion>
+    <FileVersion>1.1.1.0</FileVersion>
+    <Product>GlassGuard</Product>
+    <Company>Rahmat Rezaei</Company>
+    <Authors>Rahmat Rezaei</Authors>
+    <Description>GlassGuard — Windows Network Monitor &amp; Application Firewall</Description>
+    <Copyright>Copyright (c) 2026 Rahmat Rezaei</Copyright>
+  </PropertyGroup>
+</Project>

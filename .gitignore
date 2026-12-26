@@ -1,0 +1,18 @@
+# Build & publish outputs
+bin/
+obj/
+dist/
+installer/out/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+
+# Runtime databases & logs
+*.db
+*.db-wal
+*.db-shm
+*.log

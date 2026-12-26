@@ -1,0 +1,18 @@
+<Window x:Class="GlassGuard.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="GlassGuard — Network Monitor &amp; Firewall"
+        Width="1280"
+        Height="820"
+        MinWidth="980"
+        MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="Transparent"
+        Closing="OnWindowClosing">
+    <Grid Background="Transparent">
+        <wv2:WebView2 x:Name="MainWebView" Margin="5" DefaultBackgroundColor="Transparent" />
+    </Grid>
+</Window>

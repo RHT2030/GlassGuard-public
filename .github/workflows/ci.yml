@@ -1,0 +1,48 @@
+name: Build, Test & Package GlassGuard
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-package:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate Frontend Scripts
+        shell: pwsh
+        run: |
+          node --check src/GlassGuard.App/wwwroot/app.js
+          node --check src/GlassGuard.App/wwwroot/minigraph.js
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build, Test & Compile Windows Installer
+        shell: pwsh
+        run: .\scripts\build-installer.ps1
+
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlassGuard-win-x64
+          path: |
+            dist/installer/*/GlassGuard-Setup-*.exe
+            dist/installer/*/GlassGuard-*-portable.zip
+            dist/installer/*/SHA256SUMS.txt

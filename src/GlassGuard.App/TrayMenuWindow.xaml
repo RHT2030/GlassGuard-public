@@ -1,0 +1,469 @@
+<Window x:Class="GlassGuard.App.TrayMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GlassGuard Tray Menu"
+        Width="318"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="AccentBrush" Color="#FB923C" />
+        <SolidColorBrush x:Key="AccentSoftBg" Color="#2EFB923C" />
+        <SolidColorBrush x:Key="SkyBrush" Color="#38BDF8" />
+        <LinearGradientBrush x:Key="DlFillBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#4038BDF8" Offset="0" />
+            <GradientStop Color="#0038BDF8" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="TextMain" Color="#F8FAFC" />
+        <SolidColorBrush x:Key="TextMuted" Color="#C4D8E2EE" />
+        <SolidColorBrush x:Key="TileBg" Color="#1AFFFFFF" />
+        <SolidColorBrush x:Key="TileHoverBg" Color="#2EFFFFFF" />
+        <SolidColorBrush x:Key="TelemetryBg" Color="#30000000" />
+        <SolidColorBrush x:Key="RimBorder" Color="#2EFFFFFF" />
+        <SolidColorBrush x:Key="EmeraldBrush" Color="#34D399" />
+        <SolidColorBrush x:Key="AmberBrush" Color="#FBBF24" />
+        <SolidColorBrush x:Key="RoseBrush" Color="#FB7185" />
+        <SolidColorBrush x:Key="RoseSoftBg" Color="#2AF43F5E" />
+        <SolidColorBrush x:Key="RoseBorderBrush" Color="#6EF43F5E" />
+
+        <Style x:Key="QuickTileStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource TileBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RimBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMain}" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                CornerRadius="12"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverBg}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ProfilePillStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource TileBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RimBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMuted}" />
+            <Setter Property="Padding" Value="0,6" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                CornerRadius="9"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavRowStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMain}" />
+            <Setter Property="Padding" Value="9,6.5" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                CornerRadius="8"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FooterBtnStyle" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource TileBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource RimBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMain}" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                CornerRadius="9"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TileHoverBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Margin="6">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.34" Color="#000000" />
+        </Border.Effect>
+
+        <Border x:Name="RootShell"
+                CornerRadius="18"
+                BorderThickness="1"
+                Padding="14">
+            <StackPanel>
+                <!-- Header: Shield icon + Title + Score pill -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border x:Name="BrandBadge"
+                            Grid.Column="0"
+                            Width="34"
+                            Height="34"
+                            CornerRadius="10"
+                            VerticalAlignment="Center">
+                        <Viewbox Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M12,22 C12,22 20,18 20,12 V5 L12,2 L4,5 V12 C4,18 12,22 12,22 Z"
+                                      Stroke="#FFFFFFFF"
+                                      StrokeThickness="2"
+                                      StrokeLineJoin="Round"
+                                      Fill="Transparent" />
+                                <Path Data="M7.5,12 H9.5 L11,9 L13,15 L14.5,12 H16.5"
+                                      Stroke="#FFFFFFFF"
+                                      StrokeThickness="2"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" />
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Text="GlassGuard"
+                                   FontSize="13.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextMain}" />
+                        <TextBlock x:Name="SubtitleText"
+                                   Text="ETW · ClickToBlock · 100%"
+                                   FontSize="11"
+                                   Foreground="{DynamicResource TextMuted}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+
+                    <Border x:Name="ScorePill"
+                            Grid.Column="4"
+                            VerticalAlignment="Center"
+                            CornerRadius="999"
+                            Padding="9,3.5"
+                            BorderThickness="1"
+                            Background="#2434D399"
+                            BorderBrush="#5234D399">
+                        <TextBlock x:Name="ScoreText"
+                                   Text="Protected"
+                                   FontSize="11"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource EmeraldBrush}" />
+                    </Border>
+                </Grid>
+
+                <!-- Live Telemetry + Sparkline Card -->
+                <Border Margin="0,10,0,0"
+                        CornerRadius="12"
+                        Padding="10,8"
+                        Background="{DynamicResource TelemetryBg}"
+                        BorderBrush="{DynamicResource RimBorder}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock x:Name="DownloadText"
+                                       Grid.Column="0"
+                                       Text="↓ 0 bps"
+                                       FontSize="11.5"
+                                       FontWeight="Bold"
+                                       FontFamily="Cascadia Mono, Consolas, Segoe UI"
+                                       Foreground="{DynamicResource SkyBrush}" />
+
+                            <TextBlock x:Name="TopAppText"
+                                       Grid.Column="1"
+                                       Margin="8,0"
+                                       HorizontalAlignment="Center"
+                                       Text="0 active"
+                                       FontSize="10.5"
+                                       Foreground="{DynamicResource TextMuted}"
+                                       TextTrimming="CharacterEllipsis" />
+
+                            <TextBlock x:Name="UploadText"
+                                       Grid.Column="2"
+                                       Text="↑ 0 bps"
+                                       FontSize="11.5"
+                                       FontWeight="Bold"
+                                       FontFamily="Cascadia Mono, Consolas, Segoe UI"
+                                       Foreground="{DynamicResource EmeraldBrush}" />
+                        </Grid>
+
+                        <Canvas x:Name="SparkCanvas"
+                                Height="30"
+                                Margin="0,5,0,0"
+                                ClipToBounds="True">
+                            <Polygon x:Name="DlFillPolygon" Fill="{DynamicResource DlFillBrush}" />
+                            <Polyline x:Name="DlSparkLine"
+                                      Stroke="{DynamicResource SkyBrush}"
+                                      StrokeThickness="2"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                            <Polyline x:Name="UlSparkLine"
+                                      Stroke="{DynamicResource EmeraldBrush}"
+                                      StrokeThickness="1.5"
+                                      StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round"
+                                      StrokeEndLineCap="Round" />
+                        </Canvas>
+                    </StackPanel>
+                </Border>
+
+                <!-- 2x2 Quick Toggles -->
+                <Grid Margin="0,9,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="7" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Button x:Name="BtnMiniGraph" Grid.Row="0" Grid.Column="0" Style="{StaticResource QuickTileStyle}" Click="OnMiniGraphClick">
+                        <StackPanel>
+                            <TextBlock Text="Mini-Graph" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextMain}" />
+                            <TextBlock x:Name="MiniGraphStateText" Text="Hidden" FontSize="10.5" Foreground="{DynamicResource TextMuted}" Margin="0,1.5,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnIncognito" Grid.Row="0" Grid.Column="2" Style="{StaticResource QuickTileStyle}" Click="OnIncognitoClick">
+                        <StackPanel>
+                            <TextBlock Text="Incognito" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextMain}" />
+                            <TextBlock x:Name="IncognitoStateText" Text="Off" FontSize="10.5" Foreground="{DynamicResource TextMuted}" Margin="0,1.5,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnSnooze" Grid.Row="2" Grid.Column="0" Style="{StaticResource QuickTileStyle}" Click="OnSnoozeClick">
+                        <StackPanel>
+                            <TextBlock Text="Snooze 1h" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextMain}" />
+                            <TextBlock x:Name="SnoozeStateText" Text="Click for 1h" FontSize="10.5" Foreground="{DynamicResource TextMuted}" Margin="0,1.5,0,0" />
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="BtnTheme" Grid.Row="2" Grid.Column="2" Style="{StaticResource QuickTileStyle}" Click="OnThemeClick">
+                        <StackPanel>
+                            <TextBlock Text="Appearance" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextMain}" />
+                            <TextBlock x:Name="ThemeStateText" Text="System" FontSize="10.5" Foreground="{DynamicResource TextMuted}" Margin="0,1.5,0,0" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <!-- 4-Pill Firewall Profile Strip -->
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="5" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="ProfDefault" Grid.Column="0" Content="Default" Tag="Default" Style="{StaticResource ProfilePillStyle}" Click="OnProfileClick" />
+                    <Button x:Name="ProfHome" Grid.Column="2" Content="Home" Tag="Home" Style="{StaticResource ProfilePillStyle}" Click="OnProfileClick" />
+                    <Button x:Name="ProfPublic" Grid.Column="4" Content="Public" Tag="Public" Style="{StaticResource ProfilePillStyle}" Click="OnProfileClick" />
+                    <Button x:Name="ProfWork" Grid.Column="6" Content="Work" Tag="Work" Style="{StaticResource ProfilePillStyle}" Click="OnProfileClick" />
+                </Grid>
+
+                <!-- Compact Navigation Card -->
+                <Border Margin="0,8,0,0"
+                        CornerRadius="12"
+                        Padding="4"
+                        Background="{DynamicResource TelemetryBg}"
+                        BorderBrush="{DynamicResource RimBorder}"
+                        BorderThickness="1">
+                    <StackPanel>
+                        <Button Tag="dashboard" Style="{StaticResource NavRowStyle}" Click="OnNavigateClick">
+                            <Grid>
+                                <TextBlock Text="Dashboard &amp; Graph" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <TextBlock Text="Ctrl+1" FontSize="11" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                        <Button Tag="firewall" Style="{StaticResource NavRowStyle}" Click="OnNavigateClick">
+                            <Grid>
+                                <TextBlock Text="Application Firewall" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <TextBlock x:Name="NavBlockedCount" Text="0 blocked" FontSize="11" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                        <Button Tag="alerts" Style="{StaticResource NavRowStyle}" Click="OnNavigateClick">
+                            <Grid>
+                                <TextBlock Text="Security Alerts" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <Border x:Name="NavAlertChip"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        CornerRadius="999"
+                                        Padding="8,1.5"
+                                        Background="{DynamicResource AccentSoftBg}"
+                                        BorderBrush="{DynamicResource AccentBrush}"
+                                        BorderThickness="1"
+                                        Visibility="Collapsed">
+                                    <TextBlock x:Name="NavAlertCount" Text="0" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}" />
+                                </Border>
+                            </Grid>
+                        </Button>
+                        <Button Tag="things" Style="{StaticResource NavRowStyle}" Click="OnNavigateClick">
+                            <Grid>
+                                <TextBlock Text="LAN Devices (Things)" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <TextBlock x:Name="NavLanCount" Text="0 online" FontSize="11" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                        <Button Tag="about" Style="{StaticResource NavRowStyle}" Click="OnNavigateClick">
+                            <Grid>
+                                <TextBlock Text="About GlassGuard" FontSize="12" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                                <TextBlock x:Name="NavAboutVersion" Text="v1.1.1" FontSize="11" Foreground="{DynamicResource TextMuted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Footer Actions -->
+                <Grid Margin="0,9,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="BtnLockdown"
+                            Grid.Column="0"
+                            Style="{StaticResource FooterBtnStyle}"
+                            Background="{DynamicResource RoseSoftBg}"
+                            BorderBrush="{DynamicResource RoseBorderBrush}"
+                            Foreground="{DynamicResource RoseBrush}"
+                            Click="OnLockdownClick">
+                        <TextBlock x:Name="LockdownBtnText" Text="Lockdown All" />
+                    </Button>
+
+                    <Button x:Name="BtnLockUi"
+                            Grid.Column="1"
+                            Margin="6,0,0,0"
+                            Content="Lock UI"
+                            Style="{StaticResource FooterBtnStyle}"
+                            Click="OnLockUiClick"
+                            Visibility="Collapsed" />
+
+                    <Button x:Name="BtnElevate"
+                            Grid.Column="2"
+                            Margin="6,0,0,0"
+                            Content="Elevate"
+                            Style="{StaticResource FooterBtnStyle}"
+                            Click="OnElevateClick"
+                            Visibility="Collapsed" />
+
+                    <Button x:Name="BtnSettings"
+                            Grid.Column="3"
+                            Margin="6,0,0,0"
+                            Content="Settings"
+                            Tag="settings"
+                            Style="{StaticResource FooterBtnStyle}"
+                            Click="OnNavigateClick" />
+
+                    <Button x:Name="BtnExit"
+                            Grid.Column="4"
+                            Margin="6,0,0,0"
+                            Content="Exit"
+                            Style="{StaticResource FooterBtnStyle}"
+                            Background="{DynamicResource RoseSoftBg}"
+                            BorderBrush="{DynamicResource RoseBorderBrush}"
+                            Foreground="{DynamicResource RoseBrush}"
+                            Click="OnExitClick" />
+                </Grid>
+
+                <TextBlock x:Name="FooterCreditText"
+                           Margin="0,7,0,0"
+                           HorizontalAlignment="Center"
+                           Text="GlassGuard v1.1.1 · Created by Rahmat Rezaei"
+                           FontSize="10"
+                           Foreground="{DynamicResource TextMuted}" />
+            </StackPanel>
+        </Border>
+    </Border>
+</Window>
