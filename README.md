@@ -1,5 +1,7 @@
 # GlassGuard
 
+GlassGuard is an open-source network monitor and application firewall for Windows. It helps you see network activity and manage application firewall rules using Windows Defender Firewall. The source is available under the MIT License.
+
 Native Windows 11 Network Monitor & Application Firewall built with **C# (.NET 10)**, **DWM Liquid Glass** (`Acrylic` / `Mica` / `Mica Alt`), **Transparent WebView2 (`V2 · AuraDock`)**, **Kernel ETW / IP Helper**, **Windows Defender Firewall (`HNetCfg.FwPolicy2`)**, and **SQLite WAL**.
 
 ## Features
@@ -18,6 +20,9 @@ Native Windows 11 Network Monitor & Application Firewall built with **C# (.NET 1
 - **Floating Mini-Graph & System Tray**: Always-on-top compact telemetry widget + system tray speed readout, quick lockdown toggle, and single-instance activation.
 
 ## Download & Install (Windows 10/11 x64)
+
+**Availability:** No prebuilt GitHub release is published yet. Build from source below to try GlassGuard. The installer and portable ZIP instructions apply once release assets are available.
+
 1. Download **`GlassGuard-Setup-1.1.1-win-x64.exe`** (or **`GlassGuard-1.1.1-win-x64-portable.zip`**) from the Releases page and verify against **`SHA256SUMS.txt`**.
 2. Run **`GlassGuard-Setup-1.1.1-win-x64.exe`** to install GlassGuard like a standard Windows program (with optional Start Menu / Desktop shortcuts, auto-start minimized, and optional **`GlassGuardService`** for continuous background Kernel ETW + Windows Firewall enforcement).
 3. *Prerequisite*: Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10 systems). `.NET 10` runtime is already bundled in the standalone distribution.
