@@ -21,9 +21,9 @@ Native Windows 11 Network Monitor & Application Firewall built with **C# (.NET 1
 
 ## Download & Install (Windows 10/11 x64)
 
-**Availability:** No prebuilt GitHub release is published yet. Build from source below to try GlassGuard. The installer and portable ZIP instructions apply once release assets are available.
+**Availability:** The Windows x64 installer is available on the [Releases page](https://github.com/RHT2030/GlassGuard-public/releases). A portable ZIP is not currently published.
 
-1. Download **`GlassGuard-Setup-1.1.1-win-x64.exe`** (or **`GlassGuard-1.1.1-win-x64-portable.zip`**) from the Releases page and verify against **`SHA256SUMS.txt`**.
+1. Download **`GlassGuard-Setup-1.1.1-win-x64.exe`** from the Releases page. GitHub displays its SHA-256 digest alongside the asset.
 2. Run **`GlassGuard-Setup-1.1.1-win-x64.exe`** to install GlassGuard like a standard Windows program (with optional Start Menu / Desktop shortcuts, auto-start minimized, and optional **`GlassGuardService`** for continuous background Kernel ETW + Windows Firewall enforcement).
 3. *Prerequisite*: Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10 systems). `.NET 10` runtime is already bundled in the standalone distribution.
 
