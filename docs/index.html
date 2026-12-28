@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlassGuard 1.1.1 — Native Windows Network Monitor &amp; Application Firewall</title>
+  <meta name="description" content="GlassGuard 1.1.1: native Windows 10/11 network monitor and application firewall with DWM Liquid Glass, Kernel ETW telemetry, and 8 local privacy watchers." />
+  <meta property="og:title" content="GlassGuard 1.1.1 — Lumina Architectural" />
+  <meta property="og:description" content="See every connection and command your Windows firewall locally with Kernel ETW telemetry, App Inspector, and Defender enforcement." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rht2030.github.io/GlassGuard-public/" />
+  <meta property="og:image" content="https://rht2030.github.io/GlassGuard-public/assets/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GlassGuard 1.1.1 — Native Windows Network Monitor &amp; Application Firewall" />
+  <meta name="twitter:description" content="Kernel ETW telemetry, Slide-Over App Inspector with SHA-256 &amp; VirusTotal lookup, and Windows Defender Firewall profiles." />
+  <meta name="twitter:image" content="https://rht2030.github.io/GlassGuard-public/assets/og-preview.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EA580C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23FFFBF5' d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3Cpath d='M8 12h2l1.5-3 2 6 1.5-3H17'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@500,700&f[]=satoshi@400,500,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --surface: rgba(255, 251, 245, 0.88);
+      --card: #FFFBF5;
+      --rule: rgba(180, 83, 9, 0.16);
+      --ink: #1C1917;
+      --muted: #57534E;
+      --ember: #EA580C;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-display: "Zodiak", Georgia, serif;
+      --font-body: "Satoshi", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-body); line-height: 1.58;
+      -webkit-font-smoothing: antialiased; max-width: 100%; overflow-x: clip;
+    }
+    * { min-width: 0; }
+    h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--font-display); }
+    p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+
+    .lumina-bg {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(247,243,236,0.62) 0%, rgba(247,243,236,0.92) 78%, #F7F3EC 100%),
+        url('./assets/bg-lumina-travertine.webp') center top / cover no-repeat;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 34px; }
+
+    .nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px 18px;
+      padding: 20px 0; border-bottom: 1px solid var(--rule); flex-wrap: wrap;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--muted); font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 13px 26px; border-radius: 12px; font-weight: 700;
+      text-align: center;
+      transition: transform 150ms var(--ease-out), background-color 180ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-ember { background: var(--ember); color: #FFFFFF; }
+    .btn-stone { background: var(--card); border: 1px solid var(--rule); color: var(--ink); }
+
+    .hero { padding: 54px 0 64px; text-align: center; }
+    .hero-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ember); margin-bottom: 14px; font-weight: 600; }
+    .hero h1 {
+      font-weight: 700; font-size: clamp(2.4rem, 5.1vw, 4.35rem); line-height: 1.04; letter-spacing: -0.025em;
+      max-width: 17ch; margin: 0 auto 18px;
+    }
+    .hero-sub { color: var(--muted); font-size: 1.1rem; max-width: 58ch; margin: 0 auto 28px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+
+    /* 5-Screen Real App Switcher Bar */
+    .screen-pills {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; border-radius: 999px;
+      max-width: 100%; background: var(--surface); backdrop-filter: blur(18px); border: 1px solid var(--rule);
+      margin-bottom: 30px;
+    }
+    .screen-btn {
+      min-height: 36px; padding: 7px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--muted);
+      transition: background-color 180ms ease, color 180ms ease, transform 150ms var(--ease-out);
+    }
+    .screen-btn:active { transform: scale(0.97); }
+    .screen-btn.active { background: var(--ink); color: #FFFFFF; }
+
+    /* Staged Real Screenshot + Foreground Floating Mini-Graph */
+    .stage-wrap {
+      position: relative; max-width: 1120px; margin: 0 auto;
+    }
+    .app-plinth {
+      padding: 14px; border-radius: 22px; background: rgba(255, 251, 245, 0.72);
+      backdrop-filter: blur(22px); border: 1px solid rgba(180, 83, 9, 0.20);
+      box-shadow: 0 38px 90px -28px rgba(28, 25, 23, 0.26);
+    }
+    .app-plinth img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .mini-float {
+      position: absolute; right: 14px; bottom: -22px; width: clamp(230px, 23vw, 286px);
+      border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 26px 56px -14px rgba(15, 23, 42, 0.45);
+    }
+    .mini-float img { display: block; width: 100%; height: auto; }
+
+    /* Visual Deep-Dive Sections */
+    .feature-band {
+      padding: 72px 0; border-top: 1px solid var(--rule);
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center;
+    }
+    .feature-band.rev { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+    .feature-band h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); line-height: 1.07; margin-bottom: 14px; }
+    .feature-band p { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; }
+    .watcher-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .watcher-list li {
+      padding: 12px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--rule);
+      font-size: 0.93rem;
+    }
+    .shot-card {
+      padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--rule);
+      box-shadow: 0 28px 64px -26px rgba(28, 25, 23, 0.20);
+    }
+    .shot-card img { display: block; width: 100%; height: auto; border-radius: 11px; }
+
+    /* Install Band */
+    .install-band {
+      margin: 16px 0 56px; padding: 30px 32px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--rule);
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: center;
+    }
+    .install-title {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; display: block; margin-bottom: 4px;
+    }
+    .sha-label {
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); display: block;
+    }
+    .sha-box {
+      display: block; max-width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: 8px;
+      background: rgba(28, 25, 23, 0.04); border: 1px solid var(--rule);
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink);
+      word-break: break-all; line-height: 1.45;
+    }
+    .install-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .footer {
+      padding: 26px 0 42px; border-top: 1px solid var(--rule);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px 20px; color: var(--muted); font-size: 0.9rem;
+    }
+    .footer a:hover { color: var(--ink); }
+
+    @media (max-width: 1024px) {
+      .mini-float { position: static; width: min(320px, 100%); margin: 18px auto 0; }
+    }
+    @media (max-width: 960px) {
+      .feature-band, .feature-band.rev { grid-template-columns: 1fr; padding: 48px 0; gap: 28px; }
+      .feature-band.rev .shot-card { order: 2; }
+    }
+    @media (max-width: 860px) {
+      .install-band { grid-template-columns: 1fr; padding: 24px 22px; }
+    }
+    @media (max-width: 840px) {
+      .screen-pills { border-radius: 16px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      .nav { padding: 14px 0; gap: 10px; }
+      .nav-links { width: 100%; gap: 8px 16px; font-size: 0.88rem; }
+      .hero { padding: 36px 0 40px; }
+      .hero-meta { font-size: 0.76rem; margin-bottom: 12px; }
+      .hero h1 { font-size: clamp(2.05rem, 8.4vw, 2.75rem); line-height: 1.06; margin-bottom: 16px; }
+      .hero-sub { font-size: 0.98rem; margin-bottom: 24px; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 22px; }
+      .hero-actions .btn { width: 100%; }
+      .screen-pills {
+        width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-radius: 16px; gap: 6px; padding: 6px;
+      }
+      .screen-btn { border-radius: 10px; font-size: 0.8rem; padding: 9px 8px; text-align: center; }
+      .screen-btn:last-child { grid-column: 1 / -1; }
+      .app-plinth { padding: 10px; border-radius: 16px; }
+      .shot-card { padding: 8px; border-radius: 14px; }
+      .install-band { padding: 22px 18px; }
+    }
+    @media (max-width: 540px) {
+      .install-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lumina-bg">
+    <div class="wrap">
+      <header class="nav">
+        <a href="#top" class="brand">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M8 12h2l1.5-3 2 6 1.5-3H17"/>
+          </svg>
+          <span>GlassGuard</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#tour">Interface</a>
+          <a href="#watchers">Watchers &amp; LAN</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/RHT2030/GlassGuard-public" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-meta">GlassGuard 1.1.1 · C# (.NET 10) · Windows 10/11 x64</div>
+          <h1>See every connection. Command your Windows firewall.</h1>
+          <p class="hero-sub">
+            Native Windows network monitor and application firewall crafted with DWM Liquid Glass, Kernel ETW telemetry, SQLite WAL storage, and Windows Defender Firewall enforcement.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-ember" href="https://github.com/RHT2030/GlassGuard-public/releases/download/v1.1.1/GlassGuard-Setup-1.1.1-win-x64.exe">Download GlassGuard 1.1.1 (.exe)</a>
+            <a class="btn btn-stone" href="https://github.com/RHT2030/GlassGuard-public" target="_blank" rel="noopener noreferrer">Inspect Source (MIT)</a>
+          </div>
+
+          <div id="tour" class="screen-pills" role="group" aria-label="Switch real GlassGuard screenshots">
+            <button type="button" class="screen-btn active" data-gg="./assets/gg-lumina-light.webp">Lumina Sand (Light)</button>
+            <button type="button" class="screen-btn" data-gg="./assets/gg-lumina-dark.webp">Lumina Sand (Dark)</button>
+            <button type="button" class="screen-btn" data-gg="./assets/gg-obsidian-inspector.webp">App Inspector</button>
+            <button type="button" class="screen-btn" data-gg="./assets/gg-emerald-firewall.webp">Firewall Profiles</button>
+            <button type="button" class="screen-btn" data-gg="./assets/gg-things-lan.webp">LAN Things</button>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="app-plinth">
+              <img id="gg-hero-img" src="./assets/gg-lumina-light.webp" alt="Real GlassGuard 1.1.1 Lumina Warm Sand Light screenshot showing Live Bandwidth, Security Shield, and Applications table" />
+            </div>
+            <div class="mini-float" title="Floating Mini-Graph Desktop Widget">
+              <img src="./assets/gg-minigraph.webp" alt="Real GlassGuard floating Mini-Graph telemetry widget" />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section id="watchers" class="feature-band">
+      <div>
+        <h2>Slide-over App Inspector &amp; 8 local privacy watchers.</h2>
+        <p>
+          Click any application row to inspect active sockets across all PIDs, executable path, SHA-256 hash, Authenticode publisher status, and run an optional hash-only VirusTotal scan.
+        </p>
+        <ul class="watcher-list">
+          <li><strong>Webcam &amp; Mic ConsentStore:</strong> Real-time alerts when processes capture camera or microphone.</li>
+          <li><strong>Tamper &amp; Network Defense:</strong> Executable SHA-256 change, incoming RDP (:3389) / VNC (:5900), <code>hosts</code> file, DNS/Proxy, Gateway ARP spoof, and Evil Twin Wi-Fi detection.</li>
+        </ul>
+      </div>
+      <div class="shot-card">
+        <img src="./assets/gg-obsidian-inspector.webp" alt="Real GlassGuard 1.1.1 Slide-Over App Inspector showing SHA-256 hash, VirusTotal clean check, and active sockets" />
+      </div>
+    </section>
+
+    <section class="feature-band rev">
+      <div class="shot-card">
+        <img src="./assets/gg-emerald-firewall.webp" alt="Real GlassGuard 1.1.1 Application Firewall view showing profiles, modes, and custom port rules" />
+      </div>
+      <div>
+        <h2>Windows Defender Firewall, finally legible.</h2>
+        <p>
+          Switch instantly between <code>Default</code>, <code>Home</code>, <code>Public</code>, and <code>Work</code> rule profiles. Enforce Click to Block, Ask to Connect prompts, Lockdown All, or custom IP/Port rules directly via <code>HNetCfg.FwPolicy2</code>.
+        </p>
+        <p style="color:var(--muted);">
+          Optionally install <code>GlassGuardService</code> for continuous background Kernel ETW capture and firewall enforcement over ACL-hardened Named Pipe IPC.
+        </p>
+      </div>
+    </section>
+
+    <section id="download" class="install-band">
+      <div>
+        <strong class="install-title">GlassGuard-Setup-1.1.1-win-x64.exe · 58.9 MB</strong>
+        <span class="sha-label">Verify installer SHA-256 checksum (.NET 10 runtime bundled):</span>
+        <code class="sha-box">a624c6867642692d4b0576e380cc2b91f372fdcd96e5a685c42a041023361e92</code>
+      </div>
+      <div class="install-actions">
+        <button type="button" class="btn btn-stone" style="min-height:44px; padding:10px 18px;" data-copy="a624c6867642692d4b0576e380cc2b91f372fdcd96e5a685c42a041023361e92">Copy SHA-256</button>
+        <a class="btn btn-ember" style="min-height:44px; padding:10px 20px;" href="https://github.com/RHT2030/GlassGuard-public/releases/download/v1.1.1/GlassGuard-Setup-1.1.1-win-x64.exe">Download Installer</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>GlassGuard 1.1.1 · Created by Rahmat Rezaei · MIT License</span>
+      <a href="https://github.com/RHT2030/GlassGuard-public/releases/tag/v1.1.1" target="_blank" rel="noopener noreferrer">Release v1.1.1 on GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const img = document.getElementById('gg-hero-img');
+      document.querySelectorAll('.screen-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.screen-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          img.src = btn.dataset.gg;
+        });
+      });
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(btn.dataset.copy).catch(() => {});
+          const prev = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = prev; }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
